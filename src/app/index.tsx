@@ -1,12 +1,14 @@
 
 import MaterialIcon from "@expo/vector-icons/MaterialIcons";
 import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from 'expo-router';
 import { Image, StyleSheet, Text, TouchableOpacity } from "react-native";
 
 export default function Index() {
+  const router = useRouter()
   return (
     <LinearGradient colors={["#00457D", "#05051F"]} style={style.container}>
-      <TouchableOpacity >
+      <TouchableOpacity onPress={() => console.log("atualizar página")} style={style.buttonCloud}>
         <Image source={require("../../assets/logo/cloud.png")}style={style.cloud} />
       </TouchableOpacity>
 
@@ -14,7 +16,8 @@ export default function Index() {
       <Image source={require("../../assets/imagens/weather.png")} />
       <Text style={style.title}>Boas-vindas!</Text>
 
-      <TouchableOpacity style={style.button}>
+      <TouchableOpacity onPress={() => router.push("/cities")} style={style.button}>
+        {/* adição do caminho para cities em "router.push()", o nome inserido em stack no layout.tsx deve ser o mesmo que o nome do arquivo, caso contrário não funcionará */}
         <Text style={style.buttonTitle}>Entrar</Text>
         <MaterialIcon name="arrow-forward" size={24} color={"#01080E"} />
       </TouchableOpacity>
@@ -38,10 +41,12 @@ const style = StyleSheet.create({
   title: {
     fontSize: 25,
     color: "#fff",
+    fontWeight: "400",
+    fontFamily: "Montserrat_400Regular",
   },
   cloud: {
-    bottom: 140,
-    left: -170,
+    bottom: 120,
+    left: -160,
     maxWidth: 30,
     maxHeight: 30,
   },
@@ -59,5 +64,8 @@ const style = StyleSheet.create({
     color: "#01080E",
     fontSize: 20,
     fontWeight: "600",
+    fontFamily: "Montserrat_600SemiBold",
   },
+  // buttonCloud: {
+  // },
 });
