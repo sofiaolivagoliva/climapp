@@ -1,7 +1,8 @@
 import MaterialIcon from "@expo/vector-icons/MaterialIcons";
 import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Image, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import citiesData from "../../data/cities.json";
 
 
@@ -23,7 +24,8 @@ const normalizeText = (text: string) => {
 
 
 const Cities = () => {
-    console.log(citiesData);
+    const router = useRouter();
+// useRouter usado para navegar para elementos ou arquivos, como se fosse um link. router.push() é usado para navegar para uma rota específica.
     const [search, setSearch] = useState("");
     const [filteredCities, setFilteredCities] = useState(citiesData);
     const [isHovered, setIsHovered] = useState(false);
@@ -83,11 +85,12 @@ const Cities = () => {
             key={city.city}> é como um id para cada "lista" de cada cidade, onde conterão "temp, city(nome)" e outros elementos do arquivo importado "cities.json"
             defini o key sendo o nome da cidade(que terá a suua lista) */}
                 {filteredCities.map((city) => (
-                    <View key={city.city} style={style.listItem}>
+                    <TouchableOpacity onPress={() => router.push(`/${city.city}`)}
+                     key={city.city} style={style.listItem}>
                         <Image source={require("../../assets/icones/iconeTemperatura.png")} />
                         <Text style={style.cityName}>{city.city.replace(", ", " - ")}</Text>
                         <Text style={style.cityTemp}>{city.temp}°</Text>
-                    </View>
+                    </TouchableOpacity>
                 ))}
                 <View />
             </ScrollView>
