@@ -6,16 +6,16 @@ import { useEffect } from 'react';
 const CityDetails = () => {
     const searchParams = useLocalSearchParams();
 
-    const handleData = () => {
+    const handleData = async () => {
         try{
-            const responde = fetch("https://climapp-api.vercel.app/api")
-        
-        
+            const responde = await fetch("https://climapp-api.vercel.app/api")
+            const respondeJSON = await responde.json();
+            console.log(respondeJSON);
         } catch (e){
             console.log(e)
         }
     };
-
+    
     useEffect{() => {
         handleData()
     },[]}
@@ -24,3 +24,11 @@ const CityDetails = () => {
 };
 
 export default CityDetails;
+
+// async e await: Elas permitem executar tarefas que demoram algum tempo sem bloquear o restante do programa.
+// O console.log esta carregando "responde" antes do fetch (que demora s para carregar).
+// coloque "async" é utilizado antes de uma função para indicar que ela trabalha de forma assíncrona.
+// async: indica que a função é assíncrona (continua executando outras tarefas até carregar esta).
+// síncrona: aguarda o carregamento do elemento para continuar.
+
+     
