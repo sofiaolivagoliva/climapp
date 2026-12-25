@@ -1,0 +1,2 @@
+scripts: são atalhos para executar comandos.
+Dependências: são bibliotecas e ferramentas utilizadas pelo projeto.
