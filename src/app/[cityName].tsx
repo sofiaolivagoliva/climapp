@@ -10,8 +10,8 @@ const CityDetails = () => {
         try{
             const responde = await fetch("https://climapp-api.vercel.app/api")
             const respondeJSON = await responde.json();
-            const city = responseJSON.find((cityData) => cityData.city === searchParams.cityName);
-            // .find(): procura e pega o (elemento) de um ARRAY.
+            const city = respondeJSON.find((cityData) => cityData.city === searchParams.cityName);
+        // .find(): procura e pega o (elemento) de um ARRAY.
             console.log(city);
         } catch (e){
             console.log(e)
